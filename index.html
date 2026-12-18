@@ -30,7 +30,7 @@
     
     <!-- Stylesheet -->
     <link rel="stylesheet" href="assets/css/styles.css?v=20261119">
-    <link rel="stylesheet" href="assets/css/home-banner.css?v=1">
+    <link rel="stylesheet" href="assets/css/home-banner.css?v=2">
     <!-- Schema Markup (JSON-LD) -->
     <script type="application/ld+json">
 {
@@ -225,13 +225,13 @@
        ========================================================================== -->
     <header class="header">
         <div class="container header-inner">
+            <!-- Logo Area (사용자가 나중에 이미지 로고로 교체하기 쉽게 모듈화) -->
             <a href="index.html" class="logo" title="대진특수방수 홈으로 이동">
-                <img src="assets/images/favicon-square.png?v=20261102" alt="" width="62" height="62">
-                <span>대진특수방수</span>
+                <img src="/assets/images/brand-logo.png?v=20261102" alt="대진특수방수" class="brand-logo" style="display:block;width:clamp(135px,19.8vw,216px);max-width:100%;height:auto;object-fit:contain;">
             </a>
 
             <!-- Navigation Links -->
-            <nav aria-label="상단 메뉴">
+            <nav>
                 <ul class="nav-list">
                     <li class="nav-item">
                         <a href="about.html" class="nav-link">
@@ -250,7 +250,7 @@
             <!-- Header Action CTA Buttons -->
             <div class="header-actions">
                 <a href="tel:010-5345-8465" class="btn-phone">
-                    <img src="assets/images/home-banner/contact.png" width="31" height="27" alt="">
+                    <i class="fa-solid fa-phone"></i>
                     <span>010-5345-8465</span>
                 </a>
             </div>
