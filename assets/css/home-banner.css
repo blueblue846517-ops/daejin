@@ -1,0 +1,272 @@
+/* The home artwork follows the 1920 × 720 banner. Other pages keep their own header. */
+.home-page .header {
+    height: clamp(76px, 5.417vw, 104px);
+    border: 0;
+    background: white;
+}
+
+.home-page .header-inner {
+    max-width: 1920px;
+    padding-inline: clamp(20px, 1.46vw, 28px) clamp(20px, 2.4vw, 46px);
+}
+
+.home-page .logo {
+    color: #092551;
+    font-size: clamp(24px, 1.77vw, 34px);
+    font-weight: 800;
+    letter-spacing: -.057em;
+    line-height: 1;
+    gap: .22em;
+    white-space: nowrap;
+}
+
+.home-page .logo img {
+    width: 1.82em;
+    height: auto;
+}
+
+.home-page .nav-list {
+    gap: clamp(26px, 2.08vw, 40px);
+}
+
+.home-page .nav-link {
+    font-size: clamp(16px, .95vw, 18px);
+    letter-spacing: -.035em;
+}
+
+/* Keep the number selectable beside the phone symbol from the banner. */
+.home-page .btn-phone img {
+    width: 31px;
+    height: 27px;
+    object-fit: cover;
+    object-position: left;
+}
+
+.home-page .btn-phone {
+    gap: 3px;
+}
+
+.home-page .btn-phone span {
+    font-size: clamp(18px, 1.15vw, 22px);
+}
+
+.home-page .nav-item:hover .nav-link,
+.home-page .services-dropdown a:hover,
+.home-page .services-dropdown a:focus-visible {
+    color: #095cd6;
+}
+
+.home-page .nav-link::after {
+    background: #095cd6;
+}
+
+@media (min-width: 1100px) {
+    .home-page .header-inner > nav {
+        margin-right: min(10vw, 192px);
+    }
+}
+
+.home-page section[id] {
+    scroll-margin-top: 108px;
+}
+
+.home-banner {
+    --card-height: clamp(110px, 7.708vw, 148px);
+    position: relative;
+    text-align: center;
+    isolation: isolate;
+}
+
+.home-scene {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(330px, 26.667vw, 660px);
+    padding: 32px 4vw calc(32px + var(--card-height) * .65);
+    color: white;
+    background: #172f4d;
+}
+
+.home-rooftop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-message {
+    position: relative;
+    word-break: keep-all;
+}
+
+.home-message h1 {
+    font-size: clamp(32px, 2.85vw, 62px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.052em;
+}
+
+.home-message p {
+    margin-top: clamp(14px, 1.05vw, 22px);
+    font-size: clamp(17px, 1.25vw, 27px);
+    color: #f5f9fe;
+    line-height: 1.45;
+    letter-spacing: -.037em;
+}
+
+.home-shortcuts {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(10px, .833vw, 16px);
+    width: min(92%, clamp(680px, 47.6vw, 914px));
+    margin: calc(var(--card-height) * -.52) auto 0;
+}
+
+.home-shortcuts a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .54em;
+    min-height: var(--card-height);
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 7px 16px rgba(12, 32, 62, .15), 0 2px 5px rgba(12, 32, 62, .06);
+    color: #172944;
+    font-size: clamp(16px, 1.111vw, 21.33px);
+    font-weight: 700;
+    letter-spacing: -.05em;
+    line-height: 1.3;
+    word-break: keep-all;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.home-shortcuts img {
+    width: clamp(36px, 2.5vw, 48px);
+    height: auto;
+}
+
+.home-shortcuts .home-quote {
+    color: white;
+    background: #095cd6;
+}
+
+.home-shortcuts a:focus-visible {
+    outline: 3px solid #439dff;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .home-shortcuts a:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(12, 32, 62, .23);
+    }
+}
+
+.home-page .fab-container:not(.below-banner) {
+    visibility: hidden;
+}
+
+/* The original form is also available at phone widths. */
+.quote-main {
+    display: grid;
+    grid-template-columns: minmax(0, 380px);
+    justify-content: center;
+    align-items: center;
+    padding: clamp(42px, 7vw, 112px) 16px;
+    background: #172f4d url("../images/home-banner/rooftop.webp") center / cover no-repeat;
+}
+
+.quote-page .hero-quote-form {
+    width: 100%;
+    box-shadow: 0 12px 36px rgba(7, 23, 46, .25);
+}
+
+.quote-main h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.quote-main :is(input, select, textarea, button):focus-visible {
+    outline: 3px solid #67b4ff;
+    outline-offset: 2px;
+}
+
+.quote-main button:disabled {
+    cursor: progress;
+    opacity: .75;
+}
+
+@media (max-width: 768px) {
+    .home-page .about-intro-title {
+        white-space: normal;
+        word-break: keep-all;
+        text-wrap: balance;
+    }
+
+    .home-page .logo {
+        font-size: 22px;
+        min-height: 40px;
+    }
+
+    .home-banner {
+        --card-height: clamp(74px, 21vw, 104px);
+    }
+
+    .home-scene {
+        min-height: clamp(300px, 66vw, 340px);
+        padding-bottom: calc(32px + var(--card-height) * .58);
+    }
+
+    .home-rooftop {
+        object-position: 24% center;
+    }
+
+    .home-message h1 {
+        font-size: clamp(23px, 5.75vw, 34px);
+        line-height: 1.3;
+    }
+
+    .home-message h1 span {
+        display: block;
+    }
+
+    .home-message p {
+        font-size: clamp(15px, 2.7vw, 17px);
+    }
+
+    .home-shortcuts {
+        width: min(96%, 650px);
+        gap: clamp(4px, 1.2vw, 9px);
+    }
+
+    .home-shortcuts a {
+        font-size: clamp(11px, 3.1vw, 16px);
+        letter-spacing: -.06em;
+    }
+
+    .home-shortcuts img {
+        width: clamp(26px, 7.6vw, 36px);
+    }
+
+    .quote-main {
+        padding-block: 28px;
+    }
+
+    .quote-page .hero-quote-form {
+        padding: 24px 18px;
+    }
+
+    .quote-main :is(input, select, textarea) {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .home-message p span {
+        display: block;
+    }
+}
