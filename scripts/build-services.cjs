@@ -3,19 +3,20 @@ const path = require('node:path');
 const pages = require('./services-content.cjs');
 const root = path.resolve(__dirname, '..');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const quotePage = fs.readFileSync(path.join(root, 'quote.html'), 'utf8');
 const origin = 'https://www.daejinwnc.com';
 // Temporarily hide related cases; keep their renderer available for later use.
 const showRelatedCases = false;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const absolute = s => s.replace(/(src|href)="(assets\/|index\.html|about\.html|admin\.html)/g, '$1="/$2');
-const header = absolute(home.match(/<header class="header">[\s\S]*?<\/header>/)[0]).replace('<h1 class="logo-title">','<span class="logo-title">').replace('</h1>','</span>');
+const header = absolute(quotePage.match(/<header class="header">[\s\S]*?<\/header>/)[0]).replace('<h1 class="logo-title">','<span class="logo-title">').replace('</h1>','</span>');
 const footer = absolute(home.match(/<footer class="footer"[\s\S]*?<\/footer>/)[0]);
 // Reuse the site's legal dialogs, gallery and quote delivery rather than introduce a second system.
 const legalStart = home.indexOf('<div class="modal-overlay" id="termsModal"');
 const galleryEnd = home.indexOf('<script src="assets/js/script.js');
 if (legalStart < 0 || galleryEnd < 0) throw new Error('Existing dialogs not found');
 const dialogs = absolute(home.slice(legalStart, galleryEnd));
-const originalForm = home.match(/<form [^>]*id="heroQuoteForm"[\s\S]*?<\/form>/)[0];
+const originalForm = quotePage.match(/<form [^>]*id="heroQuoteForm"[\s\S]*?<\/form>/)[0];
 const business = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(x => x['@type'] === 'HomeAndConstructionBusiness');
 const cards = pairs => pairs.map(([a,b]) => `<article class="svc-card"><h3>${esc(a)}</h3><p>${esc(b)}</p></article>`).join('\n');
 const sectionHeading = (n,title,desc='') => `<div class="svc-section-heading"><h2>${esc(title)}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div>`;
