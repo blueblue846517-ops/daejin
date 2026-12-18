@@ -30,6 +30,7 @@
     
     <!-- Stylesheet -->
     <link rel="stylesheet" href="assets/css/styles.css?v=20261119">
+    <link rel="stylesheet" href="assets/css/home-banner.css?v=1">
     <!-- Schema Markup (JSON-LD) -->
     <script type="application/ld+json">
 {
@@ -217,20 +218,20 @@
     </script>
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261102"><link rel="icon" type="image/png" sizes="512x512" href="/assets/images/favicon-square.png?v=20261102"><link rel="apple-touch-icon" href="/assets/images/favicon-square.png?v=20261102">
 </head>
-<body>
+<body class="home-page">
 
     <!-- ==========================================================================
        MAIN HEADER & NAVIGATION (헤더 & 메뉴)
        ========================================================================== -->
     <header class="header">
         <div class="container header-inner">
-            <!-- Logo Area (사용자가 나중에 이미지 로고로 교체하기 쉽게 모듈화) -->
             <a href="index.html" class="logo" title="대진특수방수 홈으로 이동">
-                <img src="/assets/images/brand-logo.png?v=20261102" alt="대진특수방수" class="brand-logo" style="display:block;width:clamp(135px,19.8vw,216px);max-width:100%;height:auto;object-fit:contain;">
+                <img src="assets/images/favicon-square.png?v=20261102" alt="" width="62" height="62">
+                <span>대진특수방수</span>
             </a>
 
             <!-- Navigation Links -->
-            <nav>
+            <nav aria-label="상단 메뉴">
                 <ul class="nav-list">
                     <li class="nav-item">
                         <a href="about.html" class="nav-link">
@@ -249,108 +250,46 @@
             <!-- Header Action CTA Buttons -->
             <div class="header-actions">
                 <a href="tel:010-5345-8465" class="btn-phone">
-                    <i class="fa-solid fa-phone"></i>
+                    <img src="assets/images/home-banner/contact.png" width="31" height="27" alt="">
                     <span>010-5345-8465</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- ==========================================================================
-       HERO CAROUSEL SECTION (메인 히어로 배너)
-       ========================================================================== -->
-    <section class="hero-section">
-        <div class="hero-slider">
-            <!-- Slide 1 -->
-            <div class="hero-slide active">
-                <div class="hero-bg" style="background-image: url('assets/images/hero.png');"></div>
-                <div class="hero-overlay"></div>
-                <div class="container hero-content">
-                    <h2 class="hero-title">
-                        완벽한 차단, <br class="mobile-br">신뢰의 기술력<br>
-                        <span>대진특수방수</span>가 <br class="mobile-br">약속합니다
-                    </h2>
-                    <p class="hero-subtitle">
-                        옥상·지하·외벽방수·균열보수·인젝션 방수 등<br class="pc-br"><br class="mobile-br">
-                        대진특수방수만의 노하우로 최고의 <br class="mobile-br">시공을 약속드립니다.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Slide 2 -->
-            <div class="hero-slide">
-                <div class="hero-bg" style="background-image: url('assets/images/case_roof.png');"></div>
-                <div class="hero-overlay"></div>
-                <div class="container hero-content">
-                    <h2 class="hero-title">
-                        건물 각종 <br class="mobile-br"><span>보수공사</span> 전문
-                    </h2>
-                    <p class="hero-subtitle">
-                        샷시, 미장, 타일, 트랜지 공사 등 <br class="mobile-br">각종 건물 보수공사<br class="pc-br"><br class="mobile-br">
-                        최적의 견적으로 시공해드립니다.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Slide 3 -->
-            <div class="hero-slide">
-                <div class="hero-bg" style="background-image: url('assets/images/case_wall.png');"></div>
-                <div class="hero-overlay"></div>
-                <div class="container hero-content">
-                    <h2 class="hero-title">
-                        미세 균열 누수<br class="pc-br"><br class="mobile-br">
-                        <span>인젝션 특수 방수</span> 기술
-                    </h2>
-                    <p class="hero-subtitle">
-                        아파트 지하 주차장, 상가 외벽 크랙, <br class="mobile-br">엘리베이터 피트 등<br class="pc-br"><br class="mobile-br">
-                        어려운 복합 누수 현장. 첨단 고압 주입 장비로 <br class="mobile-br">미세 크랙까지 밀폐합니다.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slider Controls -->
-        <div class="hero-controls">
-            <div class="hero-dots">
-                <span class="hero-dot active" title="1번 슬라이드"></span>
-                <span class="hero-dot" title="2번 슬라이드"></span>
-                <span class="hero-dot" title="3번 슬라이드"></span>
-            </div>
-            <div class="hero-arrows">
-                <button type="button" class="hero-arrow" id="heroPrev" aria-label="이전 슬라이드">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <button type="button" class="hero-arrow" id="heroNext" aria-label="다음 슬라이드">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- PC Only Quote Form -->
-        <div class="hero-quote-form-container container pc-only">
-            <div class="hero-quote-form">
-                <h3>빠른 견적 문의</h3>
-                <script type="text/javascript">var heroFormSubmitted=false;</script>
-                <iframe name="hero_hidden_iframe" id="hero_hidden_iframe" style="display:none;" onload="if(heroFormSubmitted) { const kw = sessionStorage.getItem('inflow_keyword') || ''; window.location.href = 'thanks.html' + (kw ? '?keyword=' + encodeURIComponent(kw) : ''); }"></iframe>
-                <form action="https://docs.google.com/forms/d/1Rus8_zDP4JmMVe4TA9NcYOXsK5pWKHDXfu3q31iH1aQ/formResponse" method="POST" target="hero_hidden_iframe" id="heroQuoteForm">
-                    <input type="text" name="entry.2116052852" placeholder="이름 / 상호명" required>
-                    <input type="tel" name="entry.876771347" placeholder="연락처 (예: 010-1234-5678)" required>
-                    <select name="entry.1558582620" required>
-                        <option value="" disabled selected>시공 항목 선택</option>
-                        <option value="옥상 우레탄 방수">옥상 우레탄 방수</option>
-                        <option value="외벽 방수">외벽 방수</option>
-                        <option value="지하주차장 방수">지하주차장 방수</option>
-                        <option value="인젝션 방수">인젝션 방수</option>
-                        <option value="기타 보수 공사">기타 보수 공사</option>
-                    </select>
-                    <textarea name="entry.1618498056" rows="3" placeholder="문의 내용을 간단히 적어주세요." required></textarea>
-                    <button type="submit">무료 견적 신청하기</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
     <main>
+        <section class="home-banner" aria-labelledby="banner-title">
+            <div class="home-scene">
+                <img class="home-rooftop" src="assets/images/home-banner/rooftop.webp" width="2304" height="595" fetchpriority="high" alt="">
+                <div class="home-message">
+                    <h1 id="banner-title">건물의 가치는 <span>튼튼한 방수에서 시작됩니다</span></h1>
+                    <p>30년 현장 경험으로 <span>누수 원인부터 꼼꼼히 살핍니다.</span></p>
+                </div>
+            </div>
+            <nav class="home-shortcuts" aria-label="주요 메뉴 바로가기">
+                <a href="about.html">
+                    <img src="assets/images/home-banner/about.png" width="48" height="48" alt="">
+                    회사소개
+                </a>
+                <a href="/services/urethane">
+                    <img src="assets/images/home-banner/waterproofing.png" width="48" height="48" alt="">
+                    방수공사
+                </a>
+                <a href="/services/painting">
+                    <img src="assets/images/home-banner/painting.png" width="48" height="48" alt="">
+                    페인트도장
+                </a>
+                <a href="/services/epoxy">
+                    <img src="assets/images/home-banner/epoxy.png" width="48" height="48" alt="">
+                    에폭시 시공
+                </a>
+                <a href="quote.html" class="home-quote" data-quote-click>
+                    <img src="assets/images/home-banner/quote.png" width="48" height="48" alt="">
+                    견적문의
+                </a>
+            </nav>
+        </section>
+
         <section class="service-section" id="about">
             <div class="container">
                 <div class="about-intro-grid">
@@ -991,6 +930,19 @@
     
         <!-- Supabase Integration for Index Page -->
     <script defer src="assets/js/public-page.js?v=20261012"></script>
+    <!-- 배너를 벗어난 뒤에만 오른쪽 상담 버튼을 표시합니다. -->
+    <script>
+        const homeBanner = document.querySelector('.home-banner');
+        const contactButtons = document.querySelector('.fab-container');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                contactButtons.classList.toggle('below-banner', !entry.isIntersecting);
+            }).observe(homeBanner);
+        } else {
+            contactButtons.classList.add('below-banner');
+        }
+    </script>
+
 </body>
 </html>
 
