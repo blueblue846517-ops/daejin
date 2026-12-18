@@ -1,75 +1,3 @@
-/* The home artwork follows the 1920 × 720 banner. Other pages keep their own header. */
-.home-page .header {
-    height: clamp(76px, 5.417vw, 104px);
-    border: 0;
-    background: white;
-}
-
-.home-page .header-inner {
-    max-width: 1920px;
-    padding-inline: clamp(20px, 1.46vw, 28px) clamp(20px, 2.4vw, 46px);
-}
-
-.home-page .logo {
-    color: #092551;
-    font-size: clamp(24px, 1.77vw, 34px);
-    font-weight: 800;
-    letter-spacing: -.057em;
-    line-height: 1;
-    gap: .22em;
-    white-space: nowrap;
-}
-
-.home-page .logo img {
-    width: 1.82em;
-    height: auto;
-}
-
-.home-page .nav-list {
-    gap: clamp(26px, 2.08vw, 40px);
-}
-
-.home-page .nav-link {
-    font-size: clamp(16px, .95vw, 18px);
-    letter-spacing: -.035em;
-}
-
-/* Keep the number selectable beside the phone symbol from the banner. */
-.home-page .btn-phone img {
-    width: 31px;
-    height: 27px;
-    object-fit: cover;
-    object-position: left;
-}
-
-.home-page .btn-phone {
-    gap: 3px;
-}
-
-.home-page .btn-phone span {
-    font-size: clamp(18px, 1.15vw, 22px);
-}
-
-.home-page .nav-item:hover .nav-link,
-.home-page .services-dropdown a:hover,
-.home-page .services-dropdown a:focus-visible {
-    color: #095cd6;
-}
-
-.home-page .nav-link::after {
-    background: #095cd6;
-}
-
-@media (min-width: 1100px) {
-    .home-page .header-inner > nav {
-        margin-right: min(10vw, 192px);
-    }
-}
-
-.home-page section[id] {
-    scroll-margin-top: 108px;
-}
-
 .home-banner {
     --card-height: clamp(110px, 7.708vw, 148px);
     position: relative;
@@ -81,7 +9,7 @@
     position: relative;
     display: grid;
     place-items: center;
-    min-height: clamp(330px, 26.667vw, 660px);
+    min-height: clamp(390px, 31.25vw, 760px);
     padding: 32px 4vw calc(32px + var(--card-height) * .65);
     color: white;
     background: #172f4d;
@@ -207,17 +135,12 @@
         text-wrap: balance;
     }
 
-    .home-page .logo {
-        font-size: 22px;
-        min-height: 40px;
-    }
-
     .home-banner {
         --card-height: clamp(74px, 21vw, 104px);
     }
 
     .home-scene {
-        min-height: clamp(300px, 66vw, 340px);
+        min-height: clamp(340px, 75vw, 390px);
         padding-bottom: calc(32px + var(--card-height) * .58);
     }
 
