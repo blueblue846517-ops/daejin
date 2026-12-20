@@ -30,7 +30,7 @@
     
     <!-- Stylesheet -->
     <link rel="stylesheet" href="assets/css/styles.css?v=20261119">
-    <link rel="stylesheet" href="assets/css/home-banner.css?v=4">
+    <link rel="stylesheet" href="assets/css/home-banner.css?v=5">
     <!-- Schema Markup (JSON-LD) -->
     <script type="application/ld+json">
 {
@@ -258,15 +258,23 @@
     </header>
 
     <main>
-        <section class="home-banner" aria-labelledby="banner-title">
+        <section class="home-banner" aria-label="주요 시공 안내">
             <div class="home-scene">
-                <img class="home-rooftop" src="assets/images/home-banner/rooftop.webp" width="2304" height="595" fetchpriority="high" alt="">
-                <img class="home-epoxy" src="assets/images/home-banner/epoxy-parking.webp?v=2" width="2172" height="724" decoding="async" alt="">
-                <div class="home-message">
-                    <h1 id="banner-title">건물의 가치는 <span>튼튼한 방수에서 시작됩니다</span></h1>
-                    <p>30년 현장 경험으로 <span>누수 원인부터 꼼꼼히 살핍니다.</span></p>
+                <div class="home-slide is-active">
+                    <img class="home-rooftop" src="assets/images/home-banner/rooftop.webp" width="2304" height="595" fetchpriority="high" alt="">
+                    <div class="home-message">
+                        <h1 id="banner-title">건물의 가치는 <span>튼튼한 방수에서 시작됩니다</span></h1>
+                        <p>30년 현장 경험으로 <span>누수 원인부터 꼼꼼히 살핍니다.</span></p>
+                    </div>
                 </div>
-                <h2 class="home-epoxy-title">공장, 창고, 주차장<br>에폭시 바닥 시공</h2>
+                <div class="home-slide" aria-hidden="true">
+                    <img class="home-epoxy" src="assets/images/home-banner/epoxy-parking.webp?v=2" width="2172" height="724" decoding="async" alt="">
+                    <h2 class="home-epoxy-title">공장, 창고, 주차장<br>에폭시 바닥 시공</h2>
+                </div>
+                <div class="home-slide home-painting" aria-hidden="true">
+                    <img src="assets/images/home-banner/painting-banner.webp" width="1920" height="496" decoding="async" alt="">
+                    <h2>내외부 페인트<br>도장공사</h2>
+                </div>
                 <button type="button" class="banner-playback" hidden aria-label="배너 자동 전환 일시정지"></button>
             </div>
             <nav class="home-shortcuts" aria-label="주요 메뉴 바로가기">
@@ -945,43 +953,54 @@
             contactButtons.classList.add('below-banner');
         }
 
-        // 두 번째 이미지가 늦게 도착해도 첫 화면을 비우지 않습니다.
-        const scene = homeBanner.querySelector('.home-scene');
-        const playback = scene.querySelector('.banner-playback');
-        const interval = 4000;
-        const firstFrame = scene.querySelector('.home-rooftop').decode().then(() => performance.now());
-        const secondFrame = scene.querySelector('.home-epoxy').decode();
+        const slides = [...homeBanner.querySelectorAll('.home-slide')];
+        const playback = homeBanner.querySelector('.banner-playback');
+        const interval = 5000;
+        const ready = new Set();
+        let current = slides[0];
+        let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let timer;
 
-        Promise.all([firstFrame, secondFrame]).then(([started]) => {
-            let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let timer;
+        // 준비된 배너만 원래 순서대로 순환합니다.
+        function showNext() {
+            const available = slides.filter(slide => ready.has(slide));
+            if (!available.length) return;
+            const next = available[(available.indexOf(current) + 1) % available.length];
+            if (next === current) return;
+            current.classList.remove('is-active');
+            current.setAttribute('aria-hidden', 'true');
+            next.classList.add('is-active');
+            next.removeAttribute('aria-hidden');
+            current = next;
+        }
 
-            function schedule(delay = interval) {
-                clearTimeout(timer);
-                if (paused || document.hidden) return;
-                timer = setTimeout(() => {
-                    scene.classList.toggle('is-epoxy');
-                    schedule();
-                }, delay);
-            }
+        function schedule() {
+            clearInterval(timer);
+            if (!paused && !document.hidden) timer = setInterval(showNext, interval);
+        }
 
-            function updateControl() {
-                playback.classList.toggle('paused', paused);
-                playback.setAttribute('aria-label', paused ? '배너 자동 전환 재생' : '배너 자동 전환 일시정지');
-            }
+        function updateControl() {
+            playback.classList.toggle('paused', paused);
+            playback.setAttribute('aria-label', paused ? '배너 자동 전환 재생' : '배너 자동 전환 일시정지');
+        }
 
-            playback.addEventListener('click', () => {
-                paused = !paused;
-                updateControl();
-                schedule();
-            });
-            document.addEventListener('visibilitychange', () => schedule());
+        playback.addEventListener('click', () => {
+            paused = !paused;
             updateControl();
-            playback.hidden = false;
-            schedule(Math.max(0, interval - (performance.now() - started)));
-        }).catch(() => {
-            // 배너 이미지 로드 실패 시 기존 옥상 배너만 표시합니다.
+            schedule();
         });
+        document.addEventListener('visibilitychange', schedule);
+        updateControl();
+
+        for (const slide of slides) {
+            slide.querySelector('img').decode().then(() => {
+                ready.add(slide);
+                playback.hidden = ready.size < 2;
+            }).catch(() => {
+                // 불러오지 못한 배너는 건너뜁니다.
+            });
+        }
+        schedule();
     </script>
 
 </body>
