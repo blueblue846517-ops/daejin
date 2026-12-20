@@ -117,13 +117,13 @@
             <nav>
                 <ul class="nav-list">
                     <li class="nav-item">
-                        <a href="index.html#about" class="nav-link">
+                        <a href="about.html" class="nav-link">
                             <span>회사소개</span>
                         </a>
                     </li>
                     <li class="nav-item nav-services"><button type="button" class="nav-link services-menu-toggle" aria-label="시공 분야 하위 메뉴 열기" aria-expanded="false" aria-controls="servicesDropdown"><span>시공 분야</span></button><ul id="servicesDropdown" class="services-dropdown"><li><a href="/services/urethane">방수시공</a></li><li><a href="/services/epoxy">에폭시 시공</a></li><li><a href="/services/injection">인젝션 방수</a></li><li><a href="/services/painting">페인트 도장</a></li><li><a href="/services/repair">건물 각종 보수 공사</a></li></ul></li>
                     <li class="nav-item">
-                        <a href="portfolio.html" class="nav-link">
+                        <a href="/portfolio.html" aria-current="page" class="nav-link">
                             <span>시공사례</span>
                         </a>
                     </li>
@@ -139,144 +139,73 @@
             </div>
         </div>
     </header>
-
     <main>
-        <!-- ==========================================================================
-           CONSTRUCTION CASES PORTFOLIO (시공사례 쇼케이스)
-           ========================================================================== -->
         <section class="portfolio-section" id="portfolio">
             <div class="container">
                 <div class="section-header">
-                    <h2 class="section-title">대진특수방수 <br class="mobile-br">주요 시공 사례</h2>
+                    <h1 class="section-title">주요 시공 사례</h1>
                 </div>
 
-                <!-- Sharp-cornered Photo Gallery Grid (글씨 없이 사진만 표시) -->
-                <div class="photo-grid">
-                    <!-- Card 1: 옥상방수 현장 앨범 (클릭 시 4장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_roof_1_1.jpg", "assets/images/case_roof_1_2.jpg", "assets/images/case_roof_1_3.jpg", "assets/images/case_roof_1_4.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_roof_1_1.jpg" alt="시공사례 옥상방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>군자동 상가 옥상방수</span>
-                        </div>
+                <!-- Static homepage cases: update local cards/images when changing this showcase. -->
+                <div class="photo-grid" data-portfolio-source="static">
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="da05788d-4ef3-4b96-8c56-d6a5cc67a43f" data-gallery="[&quot;assets/images/home-portfolio/case-01-01.webp&quot;,&quot;assets/images/home-portfolio/case-01-02.webp&quot;,&quot;assets/images/home-portfolio/case-01-03.webp&quot;,&quot;assets/images/home-portfolio/case-01-04.webp&quot;,&quot;assets/images/home-portfolio/case-01-05.webp&quot;,&quot;assets/images/home-portfolio/case-01-06.webp&quot;]" tabindex="0" role="button" aria-label="성수동 무신사 뷰티 대수선 공사 옥상방수">
+                        <img src="assets/images/home-portfolio/case-01-cover.webp" alt="성수동 무신사 뷰티 대수선 공사 옥상방수" width="800" height="602" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">성수동 무신사 뷰티 대수선 공사 옥상방수</span></div>
                     </div>
-                    <!-- Card 2: 외벽방수 현장 앨범 (클릭 시 3장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_wall_2_1.jpg", "assets/images/case_wall_2_2.jpg", "assets/images/case_wall_2_3.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_wall_2_1.jpg" alt="시공사례 외벽방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>강남 서우빌딩 주차타워 페인트시공</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="d4c03863-c5b3-478e-b56d-bec144ca9705" data-gallery="[&quot;assets/images/home-portfolio/case-02-01.webp&quot;,&quot;assets/images/home-portfolio/case-02-02.webp&quot;,&quot;assets/images/home-portfolio/case-02-03.webp&quot;]" tabindex="0" role="button" aria-label="역삼동 서우빌딩 외벽 방수 및 도장">
+                        <img src="assets/images/home-portfolio/case-02-cover.webp" alt="역삼동 서우빌딩 외벽 방수 및 도장" width="313" height="415" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">역삼동 서우빌딩 외벽 방수 및 도장</span></div>
                     </div>
-                    <!-- Card 3: 수영장 특수방수 현장 앨범 (클릭 시 5장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_pool_3_1.png", "assets/images/case_pool_3_2.png", "assets/images/case_pool_3_3.png", "assets/images/case_pool_3_4.png", "assets/images/case_pool_3_5.png"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_pool_3_1.png" alt="시공사례 수영장방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>양평 더포레스트원 수영장방수</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="e415fcce-6762-49dc-a04d-62257a655c61" data-gallery="[&quot;assets/images/home-portfolio/case-03-01.webp&quot;,&quot;assets/images/home-portfolio/case-03-02.webp&quot;,&quot;assets/images/home-portfolio/case-03-03.webp&quot;,&quot;assets/images/home-portfolio/case-03-04.webp&quot;,&quot;assets/images/home-portfolio/case-03-05.webp&quot;]" tabindex="0" role="button" aria-label="성산동 상가 옥상방수">
+                        <img src="assets/images/home-portfolio/case-03-cover.webp" alt="성산동 상가 옥상방수" width="683" height="496" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">성산동 상가 옥상방수</span></div>
                     </div>
-                    <!-- Card 4: 목재 데크·외벽 방수 현장 앨범 (클릭 시 5장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_deck_4_1.jpg", "assets/images/case_deck_4_2.jpg", "assets/images/case_deck_4_3.png", "assets/images/case_deck_4_4.png", "assets/images/case_deck_4_5.png"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_deck_4_1.jpg" alt="시공사례 목재데크·외벽방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>성수동 남양에코넷 나무데크보수</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="02cbd5ad-b81b-48e8-94d9-cc17eff72e6b" data-gallery="[&quot;assets/images/home-portfolio/case-04-01.webp&quot;,&quot;assets/images/home-portfolio/case-04-02.webp&quot;,&quot;assets/images/home-portfolio/case-04-03.webp&quot;,&quot;assets/images/home-portfolio/case-04-04.webp&quot;]" tabindex="0" role="button" aria-label="군자동 삼진빌딩 옥상방수">
+                        <img src="assets/images/home-portfolio/case-04-cover.webp" alt="군자동 삼진빌딩 옥상방수" width="767" height="1024" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">군자동 삼진빌딩 옥상방수</span></div>
                     </div>
-                    <!-- Card 5: 상가 외벽 도장·방수 현장 앨범 (클릭 시 4장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_exterior_5_1.jpg", "assets/images/case_exterior_5_2.jpg", "assets/images/case_exterior_5_3.jpg", "assets/images/case_exterior_5_4.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_exterior_5_1.jpg" alt="시공사례 상가외벽방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>성산동 상가 외벽 보수</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="606a141e-2a83-4f9f-a423-309498ee8775" data-gallery="[&quot;assets/images/home-portfolio/case-05-01.webp&quot;,&quot;assets/images/home-portfolio/case-05-02.webp&quot;,&quot;assets/images/home-portfolio/case-05-03.webp&quot;,&quot;assets/images/home-portfolio/case-05-04.webp&quot;,&quot;assets/images/home-portfolio/case-05-05.webp&quot;]" tabindex="0" role="button" aria-label="양평 더포레스트원 수영장방수">
+                        <img src="assets/images/home-portfolio/case-05-cover.webp" alt="양평 더포레스트원 수영장방수" width="552" height="397" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">양평 더포레스트원 수영장방수</span></div>
                     </div>
-                    <!-- Card 6: 고층 빌딩 스카이차 외벽 방수 및 도장 현장 앨범 (클릭 시 3장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_highrise_15_1.png", "assets/images/case_highrise_15_2.png", "assets/images/case_highrise_15_3.png"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_highrise_15_1.png" alt="시공사례 고층빌딩 스카이차 외벽방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>강남 서우빌딩 외벽 보수</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="8bfdcc60-8b8b-4bdf-aeb6-a886c19cff6f" data-gallery="[&quot;assets/images/home-portfolio/case-06-01.webp&quot;,&quot;assets/images/home-portfolio/case-06-02.webp&quot;,&quot;assets/images/home-portfolio/case-06-03.webp&quot;,&quot;assets/images/home-portfolio/case-06-04.webp&quot;]" tabindex="0" role="button" aria-label="성산동 상가 외벽도장">
+                        <img src="assets/images/home-portfolio/case-06-cover.webp" alt="성산동 상가 외벽도장" width="800" height="600" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">성산동 상가 외벽도장</span></div>
                     </div>
-                    <!-- Card 7: 빌라 옥상 우레탄 방수 현장 앨범 (클릭 시 5장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_roof_7_1.png", "assets/images/case_roof_7_2.png", "assets/images/case_roof_7_3.png", "assets/images/case_roof_7_4.png", "assets/images/case_roof_7_5.png"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_roof_7_1.png" alt="시공사례 옥상우레탄방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>성산동 상가 옥상방수</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="e04c5206-dec6-4624-a47c-a089082fe14a" data-gallery="[&quot;assets/images/home-portfolio/case-07-01.webp&quot;,&quot;assets/images/home-portfolio/case-07-02.webp&quot;,&quot;assets/images/home-portfolio/case-07-03.webp&quot;,&quot;assets/images/home-portfolio/case-07-04.webp&quot;,&quot;assets/images/home-portfolio/case-07-05.webp&quot;]" tabindex="0" role="button" aria-label="성수동 남양에코넷 나무데크보수">
+                        <img src="assets/images/home-portfolio/case-07-cover.webp" alt="성수동 남양에코넷 나무데크보수" width="800" height="600" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">성수동 남양에코넷 나무데크보수</span></div>
                     </div>
-                    <!-- Card 12: 대형 실내 철골/천장 페인트 도장 시공 현장 앨범 (클릭 시 3장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_paint_12_1.jpg", "assets/images/case_paint_12_2.jpg", "assets/images/case_paint_12_3.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_paint_12_1.jpg" alt="시공사례 실내 천장 페인트 도장 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>군자동 조립식 건물 내부 페인트시공</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="60c3be55-5f97-4a96-8ff2-bd6f528f7ad9" data-gallery="[&quot;assets/images/home-portfolio/case-08-01.webp&quot;,&quot;assets/images/home-portfolio/case-08-02.webp&quot;,&quot;assets/images/home-portfolio/case-08-03.webp&quot;]" tabindex="0" role="button" aria-label="역삼동 서우빌딩 주차타워 외벽도장">
+                        <img src="assets/images/home-portfolio/case-08-cover.webp" alt="역삼동 서우빌딩 주차타워 외벽도장" width="768" height="1024" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">역삼동 서우빌딩 주차타워 외벽도장</span></div>
                     </div>
-                    <!-- Card 9: 좁은 골목 외벽 보수 및 방수 현장 앨범 (클릭 시 5장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_wall_9_1.jpg", "assets/images/case_wall_9_2.jpg", "assets/images/case_wall_9_3.jpg", "assets/images/case_wall_9_4.jpg", "assets/images/case_wall_9_5.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_wall_9_1.jpg" alt="시공사례 좁은골목 외벽방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>좁은골목 외벽방수</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="6fc44fac-4fe4-42c7-b4af-0be392dd2e15" data-gallery="[&quot;assets/images/home-portfolio/case-09-01.webp&quot;,&quot;assets/images/home-portfolio/case-09-02.webp&quot;,&quot;assets/images/home-portfolio/case-09-03.webp&quot;]" tabindex="0" role="button" aria-label="군자동 조립식 판넬 건물 내부도장">
+                        <img src="assets/images/home-portfolio/case-09-cover.webp" alt="군자동 조립식 판넬 건물 내부도장" width="800" height="600" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">군자동 조립식 판넬 건물 내부도장</span></div>
                     </div>
-                    <!-- Card 10: 콘크리트 외벽 인젝션 방수 및 크랙 보수 현장 앨범 (클릭 시 5장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_crack_10_1.jpg", "assets/images/case_crack_10_2.jpg", "assets/images/case_crack_10_3.jpg", "assets/images/case_crack_10_4.jpg", "assets/images/case_crack_10_5.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_crack_10_1.jpg" alt="시공사례 콘크리트 인젝션방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>콘크리트 인젝션방수</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="54b05269-a7d1-4628-b17a-2506bcbe7534" data-gallery="[&quot;assets/images/home-portfolio/case-10-01.webp&quot;,&quot;assets/images/home-portfolio/case-10-02.webp&quot;,&quot;assets/images/home-portfolio/case-10-03.webp&quot;,&quot;assets/images/home-portfolio/case-10-04.webp&quot;,&quot;assets/images/home-portfolio/case-10-05.webp&quot;]" tabindex="0" role="button" aria-label="마포초등학교 담장 인젝션 방수">
+                        <img src="assets/images/home-portfolio/case-10-cover.webp" alt="마포초등학교 담장 인젝션 방수" width="768" height="1024" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">마포초등학교 담장 인젝션 방수</span></div>
                     </div>
-                    <!-- Card 11: 피트/저수조 심층 방수 시공 현장 앨범 (클릭 시 2장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_pit_11_1.jpg", "assets/images/case_pit_11_2.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_pit_11_1.jpg" alt="시공사례 피트/저수조 방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>피트/저수조 방수</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="991d8f63-e0ff-498e-98e5-3bca9b6e7ac4" data-gallery="[&quot;assets/images/home-portfolio/case-11-01.webp&quot;,&quot;assets/images/home-portfolio/case-11-02.webp&quot;]" tabindex="0" role="button" aria-label="광진구 SK베스트빌 외벽 보수 및 도장">
+                        <img src="assets/images/home-portfolio/case-11-cover.webp" alt="광진구 SK베스트빌 외벽 보수 및 도장" width="768" height="1024" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">광진구 SK베스트빌 외벽 보수 및 도장</span></div>
                     </div>
-                    <!-- Card 8: 창틀 교체 및 외벽 방수 현장 앨범 (클릭 시 5장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_sash_8_1.jpg", "assets/images/case_sash_8_2.jpg", "assets/images/case_sash_8_3.jpg", "assets/images/case_sash_8_4.jpg", "assets/images/case_sash_8_5.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_sash_8_1.jpg" alt="시공사례 창틀교체 외벽방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>창틀교체 외벽방수</span>
-                        </div>
+                    <div class="photo-card gallery-trigger" style="cursor: pointer;" data-portfolio-id="493a2596-a76a-467d-9fc0-a26063e7236f" data-gallery="[&quot;assets/images/home-portfolio/case-12-01.webp&quot;,&quot;assets/images/home-portfolio/case-12-02.webp&quot;,&quot;assets/images/home-portfolio/case-12-03.webp&quot;,&quot;assets/images/home-portfolio/case-12-04.webp&quot;,&quot;assets/images/home-portfolio/case-12-05.webp&quot;]" tabindex="0" role="button" aria-label="마포초등학교 담장보수공사">
+                        <img src="assets/images/home-portfolio/case-12-cover.webp" alt="마포초등학교 담장보수공사" width="768" height="1024" loading="eager" decoding="async">
+                        <div class="album-badge"><i class="fa-solid fa-camera"></i><span style="margin-left:5px;font-weight:bold;font-size:.9rem;">마포초등학교 담장보수공사</span></div>
                     </div>
-                    <!-- Card 13: 주차장 트렌치(배수로) 공사 및 우레탄 방수 현장 앨범 (클릭 시 2장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_trench_13_1.jpg", "assets/images/case_trench_13_2.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_trench_13_1.jpg" alt="시공사례 주차장 트렌치 배수로 시공 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>주차장 트렌치 배수로 시공</span>
-                        </div>
-                    </div>
-                    <!-- Card 14: 스카이차 및 로프(외줄) 고소작업 외벽 방수 시공 현장 앨범 (클릭 시 2장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_sky_14_1.jpg", "assets/images/case_sky_14_2.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_sky_14_1.jpg" alt="시공사례 스카이차 고소작업 외벽방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>스카이차 고소작업 외벽방수</span>
-                        </div>
-                    </div>
-                    <!-- Card 15: 엘리베이터 피트 방수 현장 앨범 (클릭 시 4장 갤러리 슬라이드) -->
-                    <div class="photo-card gallery-trigger" data-gallery='["assets/images/case_elevator_6_1.jpg", "assets/images/case_elevator_6_2.jpg", "assets/images/case_elevator_6_3.jpg", "assets/images/case_elevator_6_4.jpg"]' style="cursor: pointer; position: relative;" title="클릭하여 사진 슬라이드 보기">
-                        <img src="assets/images/case_elevator_6_1.jpg" alt="시공사례 엘리베이터 피트 방수 대표 사진">
-                        <div class="album-badge">
-                            <i class="fa-regular fa-images"></i>
-                            <span>엘리베이터 피트 방수</span>
-                        </div>
-                    </div>
+                </div>
+                                <!-- 시공사례 더보기 버튼 -->
+                <div style="text-align: center; margin-top: 4rem;">
+                    <a href="https://blog.naver.com/PostList.naver?blogId=blueblue0201&from=postList&categoryNo=7" target="_blank" style="display: inline-block; padding: 1rem 3rem; background-color: var(--color-primary-light); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; border-radius: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='var(--color-primary)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.backgroundColor='var(--color-primary-light)'; this.style.transform='none';">
+                        시공사례 더보기 &rarr;
+                    </a>
                 </div>
             </div>
         </section>
-
-        </main>
+    </main>
 
     <!-- ==========================================================================
        FOOTER
@@ -286,7 +215,7 @@
             <div class="footer-grid">
                 <!-- Left: Company Logo Title -->
                 <div>
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; position: relative; top: -20px; left: -10px;">
+                    <div class="footer-logo-wrap" style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; position: relative; top: -20px;">
                         <img src="/assets/images/brand-logo.png?v=20261102" alt="대진특수방수" class="brand-logo" style="display:block;width:216px;max-width:100%;height:auto;object-fit:contain;">
                     </div>
                     <div class="footer-social-icons">
@@ -306,17 +235,17 @@
                 </div>
             </div>
 
-            <!-- Footer Bottom Copy (벤치마킹 안내 및 주소 삭제, 사업자 정보 수정) -->
+            <!-- Footer Bottom Copy -->
             <div class="footer-bottom">
-                <div style="line-height: 1.7;">
-                    상호 : 대진특수방수 | 대표 : 최규철 | 사업자등록번호 : 204-13-70597<br>
-                    E-mail : kjh8465@naver.com | 주소 : 서울특별시 광진구 용마산로 32길 32
+                <div style="line-height: 1.7; word-break: keep-all;">
+                    상호 : 대진특수방수 <span class="desktop-only">|</span><br class="mobile-break"> 대표 : 최규철 <span class="desktop-only">|</span><br class="mobile-break"> 사업자등록번호 : 204-13-70597<br>
+                    E-mail : kjh8465@naver.com <span class="desktop-only">|</span><br class="mobile-break"> 주소 : 서울특별시 광진구 용마산로 32길 32
                 </div>
                 <div class="footer-legal-links">
-                    <a href="#" id="openPrivacyBtn">개인정보처리방침</a>
-                    <a href="#" id="openTermsBtn">서비스이용약관</a>
-                    <a href="#" id="openEmailBtn">이메일무단수집거부</a>
-                    <a href="admin.html" style="color: inherit; opacity: 0.03; text-decoration: none; font-size: 0.7rem; margin-left: 10px;">관리자</a>
+                    <a href="#" id="openPrivacyBtn" style="white-space: nowrap;">개인정보처리방침</a>
+                    <a href="#" id="openTermsBtn" style="white-space: nowrap;">서비스이용약관</a>
+                    <a href="#" id="openEmailBtn" style="white-space: nowrap;">이메일무단수집거부</a>
+                    <a href="admin.html" class="admin-footer-link">관리자</a>
                 </div>
             </div>
         </div>
@@ -682,91 +611,15 @@
     <script src="assets/js/script.js?v=20261119-gallery"></script>
 
     <!-- Supabase SDK & Init -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/js/supabase_init.js"></script>
+    <script defer src="assets/vendor/supabase.min.js"></script>
+    <script defer src="assets/js/supabase_init.js?v=20261016"></script>
+    <script defer src="assets/js/analytics-core.js?v=20261012"></script>
+    <script defer src="assets/js/analytics.js?v=20261012"></script>
+    <script defer src="assets/js/site-data.js?v=12"></script>
+    <script defer src="assets/js/portfolio.js?v=20261101-static"></script>
     
-    <!-- Supabase Integration for Portfolio Page -->
-    <script>
-        document.addEventListener('DOMContentLoaded', async () => {
-            // 1. 공통 로직
-            if (typeof api !== 'undefined') {
-                await api.trackVisitor();
-                await api.applySettings();
-                await api.renderPopup();
-            }
-
-            // 2. 전화 버튼 클릭 추적
-            const telLinks = document.querySelectorAll('a[href^="tel:"]');
-            telLinks.forEach(link => {
-                link.addEventListener('click', async (e) => {
-                    const phoneNum = link.getAttribute('href').replace('tel:', '');
-                    const keyword = sessionStorage.getItem('inflow_keyword');
-                    const baseMsg = '웹사이트에서 전화 연결 버튼 클릭';
-                    const finalMsg = keyword ? '[유입 키워드: ' + keyword + ']\n' + baseMsg : baseMsg;
-
-                    await api.submitQuote({
-                        name: '전화문의',
-                        phone: phoneNum,
-                        service: '모바일 전화 바로걸기 (시공사례 페이지)',
-                        message: finalMsg,
-                        status: '전화 연결'
-                    });
-                });
-            });
-
-            // 3. 포트폴리오(시공 사례) 동적 렌더링
-            // 필요한 컬럼만 선택하고 정렬은 서버(DB)에서 처리한다.
-            const photoGrids = document.querySelectorAll('.photo-grid');
-            if (photoGrids.length > 0) {
-                const { data: portfolios, error } = await supabaseClient
-                    .from('portfolios')
-                    .select('title, image_data, display_order, created_at')
-                    .order('display_order', { ascending: true, nullsFirst: false })
-                    .order('created_at', { ascending: false });
-
-                if (error) {
-                    console.error('포트폴리오 로딩 오류:', error);
-                }
-
-                if (portfolios && portfolios.length > 0) {
-                    photoGrids.forEach(grid => {
-                        grid.innerHTML = ''; // 기존 하드코딩 항목 제거
-                        portfolios.forEach(item => {
-                            // image_data는 여러 장의 사진을 담은 JSON 배열일 수도, 예전 방식의 단일 문자열일 수도 있다.
-                            let galleryArr = [item.image_data];
-                            let firstImage = item.image_data;
-                            try {
-                                const parsed = JSON.parse(item.image_data);
-                                if (Array.isArray(parsed) && parsed.length > 0) {
-                                    galleryArr = parsed;
-                                    firstImage = parsed[0];
-                                }
-                            } catch (e) { }
-
-                            const card = document.createElement('div');
-                            card.className = 'photo-card gallery-trigger';
-                            card.style.cursor = 'pointer';
-                            card.setAttribute('data-gallery', JSON.stringify(galleryArr));
-
-                            card.innerHTML = `
-                                <img src="${firstImage}" alt="${item.title}" loading="lazy">
-                                <div class="album-badge">
-                                    <i class="fa-solid fa-camera"></i>
-                                    <span style="margin-left: 5px; font-weight: bold; font-size: 0.9rem;">${item.title}</span>
-                                </div>
-                            `;
-                            grid.appendChild(card);
-                        });
-                    });
-
-                }
-            }
-        });
-    </script>
-</body>
+        <!-- Supabase Integration for Index Page -->
+    <script defer src="assets/js/public-page.js?v=20261012"></script>
+    <!-- 배너를 벗어난 뒤에만 오른쪽 상담 버튼을 표시합니다. -->
+    </body>
 </html>
-
-
-
-
-
