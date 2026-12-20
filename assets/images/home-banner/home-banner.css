@@ -1,0 +1,336 @@
+.home-banner {
+    --card-height: clamp(110px, 7.708vw, 148px);
+    position: relative;
+    text-align: center;
+    isolation: isolate;
+}
+
+.home-scene {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: clamp(390px, 31.25vw, 760px);
+    color: white;
+    background: #172f4d;
+}
+
+/* 새 배너가 완전히 나타날 때까지 이전 배너를 아래에 유지합니다. */
+.home-slide {
+    grid-area: 1 / 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 32px 4vw calc(32px + var(--card-height) * .65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0s .9s;
+}
+
+.home-slide.is-active {
+    z-index: 1;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity .9s ease-in-out;
+}
+
+.home-slide img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-epoxy {
+    filter: brightness(.86);
+}
+
+.home-message,
+.home-slide h2 {
+    position: relative;
+    word-break: keep-all;
+    transition: opacity .24s ease .6s;
+}
+
+.home-slide:not(.is-active) :is(.home-message, h2) {
+    opacity: 0;
+    transition-delay: 0s;
+}
+
+.home-message h1,
+.home-slide h2 {
+    font-size: clamp(32px, 2.85vw, 62px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.052em;
+}
+
+.home-message p {
+    margin-top: clamp(14px, 1.05vw, 22px);
+    font-size: clamp(17px, 1.25vw, 27px);
+    color: #f5f9fe;
+    line-height: 1.45;
+    letter-spacing: -.037em;
+}
+
+.home-slide h2 {
+    line-height: 1.3;
+    text-shadow: 0 2px 8px rgb(6 23 43 / 32%);
+}
+
+/* 큰 화면은 원본 사진의 제목을 사용합니다. */
+@media (min-width: 1200px) {
+    .home-painting h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+/* 좁은 화면에서는 원본의 양쪽 작업 장면 사이에 웹 문구를 표시합니다. */
+@media (max-width: 1199.98px) {
+    .home-painting {
+        background: #223650;
+    }
+
+    .home-painting img,
+    .home-painting::before {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 42%;
+        height: 100%;
+        object-position: 90% center;
+        mask-image: linear-gradient(to right, transparent, black 38%);
+    }
+
+    .home-painting::before {
+        content: "";
+        inset: 0 auto 0 0;
+        background: url("../images/home-banner/painting-banner.webp") 10% center / cover no-repeat;
+        mask-image: linear-gradient(to left, transparent, black 38%);
+    }
+}
+
+@media (max-width: 600px) {
+    .home-painting::before {
+        display: none;
+    }
+
+    .home-painting img {
+        width: 90%;
+        object-position: 89% center;
+        mask-image: linear-gradient(to right, transparent, black 72%);
+    }
+
+    .home-painting h2 {
+        justify-self: start;
+        margin-left: 3vw;
+    }
+}
+
+.banner-playback {
+    z-index: 2;
+    position: absolute;
+    top: clamp(10px, 1.5vw, 24px);
+    right: clamp(10px, 1.5vw, 24px);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    background: rgb(6 23 43 / 55%);
+}
+
+.banner-playback::before {
+    content: "";
+    display: block;
+    margin: auto;
+    width: 4px;
+    height: 14px;
+    border-inline: 4px solid;
+}
+
+.banner-playback.paused::before {
+    width: 0;
+    height: 0;
+    border: 8px solid transparent;
+    border-right: 0;
+    border-left: 12px solid;
+    transform: translateX(2px);
+}
+
+.banner-playback:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .home-scene:not(:hover) .banner-playback:not(:focus-visible, .paused) {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-scene .home-slide, .home-slide .home-message, .home-slide h2 {
+        transition: none;
+    }
+}
+
+.home-shortcuts {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(10px, .833vw, 16px);
+    width: min(92%, clamp(680px, 47.6vw, 914px));
+    margin: calc(var(--card-height) * -.52) auto 0;
+}
+
+.home-shortcuts a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .54em;
+    min-height: var(--card-height);
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 7px 16px rgba(12, 32, 62, .15), 0 2px 5px rgba(12, 32, 62, .06);
+    color: #172944;
+    font-size: clamp(16px, 1.111vw, 21.33px);
+    font-weight: 700;
+    letter-spacing: -.05em;
+    line-height: 1.3;
+    word-break: keep-all;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.home-shortcuts img {
+    width: clamp(36px, 2.5vw, 48px);
+    height: auto;
+}
+
+.home-shortcuts .home-quote {
+    color: white;
+    background: #095cd6;
+}
+
+.home-shortcuts a:focus-visible {
+    outline: 3px solid #439dff;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .home-shortcuts a:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(12, 32, 62, .23);
+    }
+}
+
+.home-page .fab-container:not(.below-banner) {
+    visibility: hidden;
+}
+
+/* The original form is also available at phone widths. */
+.quote-main {
+    display: grid;
+    grid-template-columns: minmax(0, 380px);
+    justify-content: center;
+    align-items: center;
+    padding: clamp(42px, 7vw, 112px) 16px;
+    background: #172f4d url("../images/home-banner/rooftop.webp") center / cover no-repeat;
+}
+
+.quote-page .hero-quote-form {
+    width: 100%;
+    box-shadow: 0 12px 36px rgba(7, 23, 46, .25);
+}
+
+.quote-main h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.quote-main :is(input, select, textarea, button):focus-visible {
+    outline: 3px solid #67b4ff;
+    outline-offset: 2px;
+}
+
+.quote-main button:disabled {
+    cursor: progress;
+    opacity: .75;
+}
+
+@media (max-width: 768px) {
+    .home-page .about-intro-title {
+        white-space: normal;
+        word-break: keep-all;
+        text-wrap: balance;
+    }
+
+    .home-banner {
+        --card-height: clamp(74px, 21vw, 104px);
+    }
+
+    .home-scene {
+        min-height: clamp(340px, 75vw, 390px);
+    }
+
+    .home-slide {
+        padding-bottom: calc(32px + var(--card-height) * .58);
+    }
+
+    .home-rooftop {
+        object-position: 24% center;
+    }
+
+    .home-message h1 {
+        font-size: clamp(23px, 5.75vw, 34px);
+        line-height: 1.3;
+    }
+
+    .home-slide h2 {
+        font-size: clamp(26px, 7.4vw, 34px);
+    }
+
+    .home-message h1 span {
+        display: block;
+    }
+
+    .home-message p {
+        font-size: clamp(15px, 2.7vw, 17px);
+    }
+
+    .home-shortcuts {
+        width: min(96%, 650px);
+        gap: clamp(4px, 1.2vw, 9px);
+    }
+
+    .home-shortcuts a {
+        font-size: clamp(11px, 3.1vw, 16px);
+        letter-spacing: -.06em;
+    }
+
+    .home-shortcuts img {
+        width: clamp(26px, 7.6vw, 36px);
+    }
+
+    .quote-main {
+        padding-block: 28px;
+    }
+
+    .quote-page .hero-quote-form {
+        padding: 24px 18px;
+    }
+
+    .quote-main :is(input, select, textarea) {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .home-message p span {
+        display: block;
+    }
+}
