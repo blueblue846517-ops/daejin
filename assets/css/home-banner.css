@@ -15,7 +15,8 @@
     background: #172f4d;
 }
 
-.home-rooftop {
+.home-rooftop,
+.home-epoxy {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -23,12 +24,16 @@
     object-fit: cover;
 }
 
-.home-message {
+.home-message,
+.home-epoxy-title {
+    grid-area: 1 / 1;
     position: relative;
     word-break: keep-all;
+    transition: opacity .24s ease .56s;
 }
 
-.home-message h1 {
+.home-message h1,
+.home-epoxy-title {
     font-size: clamp(32px, 2.85vw, 62px);
     font-weight: 800;
     line-height: 1.2;
@@ -41,6 +46,76 @@
     color: #f5f9fe;
     line-height: 1.45;
     letter-spacing: -.037em;
+}
+
+/* 두 사진을 겹쳐 배경이 비지 않게 하고, 문구는 차례로 전환합니다. */
+.home-epoxy {
+    opacity: 0;
+    filter: brightness(.86);
+    pointer-events: none;
+    transition: opacity .9s ease-in-out;
+}
+
+.home-scene.is-epoxy .home-epoxy {
+    opacity: 1;
+}
+
+.home-epoxy-title {
+    line-height: 1.3;
+    text-shadow: 0 2px 8px rgb(6 23 43 / 32%);
+}
+
+.home-scene:not(.is-epoxy) .home-epoxy-title,
+.home-scene.is-epoxy .home-message {
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 0s;
+}
+
+.banner-playback {
+    position: absolute;
+    top: clamp(10px, 1.5vw, 24px);
+    right: clamp(10px, 1.5vw, 24px);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    background: rgb(6 23 43 / 55%);
+}
+
+.banner-playback::before {
+    content: "";
+    display: block;
+    margin: auto;
+    width: 4px;
+    height: 14px;
+    border-inline: 4px solid;
+}
+
+.banner-playback.paused::before {
+    width: 0;
+    height: 0;
+    border: 8px solid transparent;
+    border-right: 0;
+    border-left: 12px solid;
+    transform: translateX(2px);
+}
+
+.banner-playback:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .home-scene:not(:hover) .banner-playback:not(:focus-visible, .paused) {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-scene .home-message, .home-scene .home-epoxy-title, .home-scene .home-epoxy {
+        transition: none;
+    }
 }
 
 .home-shortcuts {
@@ -151,6 +226,10 @@
     .home-message h1 {
         font-size: clamp(23px, 5.75vw, 34px);
         line-height: 1.3;
+    }
+
+    .home-epoxy-title {
+        font-size: clamp(26px, 7.4vw, 34px);
     }
 
     .home-message h1 span {
