@@ -1,9 +1,9 @@
 /* Service pages share the existing green brand tokens. Scope additions to avoid home/admin regressions. */
-.service-page { --svc-ink:#16352a; }
+.service-page { --svc-ink:#16352a; --svc-width:1160px; }
 .svc-skip { position:fixed;top:-80px;left:16px;z-index:10000;background:white;padding:12px; }
 .svc-skip:focus { top:8px; }
 .service-page a:focus-visible,.service-page button:focus-visible,.service-page summary:focus-visible {outline:3px solid #b9780a;outline-offset:5px;}
-.service-page .container {max-width:1160px;}
+.service-page .container {max-width:var(--svc-width);}
 .service-page .logo-title {font-weight:800;}
 .svc-hero {background:#f1f5f0;padding:20px 0 0;}
 .svc-breadcrumb {display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#58665e;padding-top:18px;padding-bottom:26px;}
@@ -134,11 +134,116 @@
 .svc-quote button:disabled {opacity:.55;cursor:wait;}
 .svc-quote .svc-small {font-size:.75rem;line-height:1.8;margin-top:16px;}
 .svc-small a {text-decoration:underline;}
-.svc-other {padding-top:32px;padding-bottom:30px;border-top:1px solid #dce5d8;}
-.svc-other h2 {font-size:1.25rem;margin-bottom:18px;}
-.svc-other>div {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
-.svc-other>div a {padding:12px 18px;border:1px solid #d5dfd0;border-radius:4px;font-size:.9rem;}
-.svc-other>a {font-size:.9rem;color:#526158;}
+/* 목차 아래에서만 왼쪽 목록의 폭을 확보하고 본문 배경은 화면 끝까지 유지합니다. */
+.svc-sidebar {
+    background: #f5f8f5;
+    border-bottom: 1px solid #dce5db;
+}
+.svc-sidebar h2 {
+    display: none;
+}
+.svc-sidebar ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    list-style: none;
+}
+.svc-sidebar a,
+.svc-sidebar [aria-current] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 8px;
+    font-size: .94rem;
+    font-weight: 600;
+    line-height: 1.45;
+    word-break: keep-all;
+}
+.svc-sidebar a:hover,
+.svc-sidebar a:focus-visible {
+    background: #f2f7f2;
+    color: var(--color-primary);
+}
+.svc-sidebar [aria-current] {
+    background: #e7f4e9;
+    color: #106332;
+    font-weight: 800;
+}
+@media (min-width: 1024px) {
+    .svc-layout {
+        --sidebar-space: clamp(208px, 17vw, 224px);
+        display: grid;
+        grid-template-columns: 1fr min(100%, var(--svc-width)) 1fr;
+    }
+    .svc-content {
+        grid-area: 1 / 1 / 2 / -1;
+        min-width: 0;
+    }
+    .svc-content .container {
+        padding-left: calc(24px + var(--sidebar-space));
+    }
+    .svc-content .album-badge {
+        max-width: calc(100% - 24px);
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+    .svc-sidebar {
+        grid-area: 1 / 2;
+        place-self: start;
+        position: sticky;
+        top: calc(var(--header-height) + 24px);
+        z-index: 1;
+        width: calc(var(--sidebar-space) - 32px);
+        margin: 80px 0 38px 24px;
+        background: white;
+        border: 1px solid #dce5db;
+        border-top: 3px solid var(--color-primary);
+        border-radius: 4px;
+        box-shadow: 0 4px 14px rgb(22 53 42 / 5%);
+    }
+    .svc-sidebar h2 {
+        display: block;
+        padding: 20px 18px;
+        color: var(--svc-ink);
+        font-size: 1.25rem;
+        letter-spacing: -.04em;
+    }
+    .svc-sidebar ul {
+        grid-template-columns: 1fr;
+    }
+    .svc-sidebar li {
+        border-top: 1px solid #e4ebe4;
+    }
+    .svc-sidebar a,
+    .svc-sidebar [aria-current] {
+        justify-content: flex-start;
+        min-height: 54px;
+        padding: 12px 18px;
+    }
+    .svc-sidebar [aria-current] {
+        box-shadow: inset 3px 0 var(--color-primary);
+    }
+}
+@media (min-width: 1024px) and (max-width: 1140px) {
+    .svc-steps.svc-steps-flow { gap: 20px; }
+    .svc-steps-flow > li { flex-basis: 110px; padding-inline: 6px; }
+    .svc-step-arrow { width: 20px; }
+}
+@media (max-width: 760px) {
+    .svc-sidebar ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 6px 12px;
+    }
+    .svc-sidebar [aria-current] {
+        display: none;
+    }
+    .svc-sidebar a {
+        justify-content: flex-start;
+        min-height: 44px;
+        padding: 8px;
+        font-size: .875rem;
+    }
+}
 .svc-sources {padding-bottom:48px;color:#667467;font-size:.78rem;}
 .svc-sources summary {cursor:pointer;}
 .svc-sources p {margin:12px 0;max-width:800px;}

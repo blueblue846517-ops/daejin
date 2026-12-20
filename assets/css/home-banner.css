@@ -116,11 +116,6 @@
         object-position: 89% center;
         --painting-mask: linear-gradient(to right, transparent 4%, black 72%);
     }
-
-    .home-painting h2 {
-        justify-self: start;
-        margin-left: 3vw;
-    }
 }
 
 .banner-playback {
