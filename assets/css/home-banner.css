@@ -118,47 +118,6 @@
     }
 }
 
-.banner-playback {
-    z-index: 2;
-    position: absolute;
-    top: clamp(10px, 1.5vw, 24px);
-    right: clamp(10px, 1.5vw, 24px);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    color: white;
-    background: rgb(6 23 43 / 55%);
-}
-
-.banner-playback::before {
-    content: "";
-    display: block;
-    margin: auto;
-    width: 4px;
-    height: 14px;
-    border-inline: 4px solid;
-}
-
-.banner-playback.paused::before {
-    width: 0;
-    height: 0;
-    border: 8px solid transparent;
-    border-right: 0;
-    border-left: 12px solid;
-    transform: translateX(2px);
-}
-
-.banner-playback:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 3px;
-}
-
-@media (hover: hover) {
-    .home-scene:not(:hover) .banner-playback:not(:focus-visible, .paused) {
-        opacity: 0;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .home-scene .home-slide, .home-slide .home-message, .home-slide h2 {
         transition: none;
