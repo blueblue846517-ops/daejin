@@ -7,16 +7,33 @@
 
 .home-scene {
     position: relative;
+    isolation: isolate;
     display: grid;
-    place-items: center;
     min-height: clamp(390px, 31.25vw, 760px);
-    padding: 32px 4vw calc(32px + var(--card-height) * .65);
     color: white;
     background: #172f4d;
 }
 
-.home-rooftop,
-.home-epoxy {
+/* 새 배너가 완전히 나타날 때까지 이전 배너를 아래에 유지합니다. */
+.home-slide {
+    grid-area: 1 / 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 32px 4vw calc(32px + var(--card-height) * .65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0s .9s;
+}
+
+.home-slide.is-active {
+    z-index: 1;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity .9s ease-in-out;
+}
+
+.home-slide img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -24,16 +41,24 @@
     object-fit: cover;
 }
 
+.home-epoxy {
+    filter: brightness(.86);
+}
+
 .home-message,
-.home-epoxy-title {
-    grid-area: 1 / 1;
+.home-slide h2 {
     position: relative;
     word-break: keep-all;
-    transition: opacity .24s ease .56s;
+    transition: opacity .24s ease .6s;
+}
+
+.home-slide:not(.is-active) :is(.home-message, h2) {
+    opacity: 0;
+    transition-delay: 0s;
 }
 
 .home-message h1,
-.home-epoxy-title {
+.home-slide h2 {
     font-size: clamp(32px, 2.85vw, 62px);
     font-weight: 800;
     line-height: 1.2;
@@ -48,31 +73,65 @@
     letter-spacing: -.037em;
 }
 
-/* 두 사진을 겹쳐 배경이 비지 않게 하고, 문구는 차례로 전환합니다. */
-.home-epoxy {
-    opacity: 0;
-    filter: brightness(.86);
-    pointer-events: none;
-    transition: opacity .9s ease-in-out;
-}
-
-.home-scene.is-epoxy .home-epoxy {
-    opacity: 1;
-}
-
-.home-epoxy-title {
+.home-slide h2 {
     line-height: 1.3;
     text-shadow: 0 2px 8px rgb(6 23 43 / 32%);
 }
 
-.home-scene:not(.is-epoxy) .home-epoxy-title,
-.home-scene.is-epoxy .home-message {
-    opacity: 0;
-    pointer-events: none;
-    transition-delay: 0s;
+/* 큰 화면은 원본 사진의 제목을 사용합니다. */
+@media (min-width: 1200px) {
+    .home-painting h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+/* 좁은 화면에서는 원본의 양쪽 작업 장면 사이에 웹 문구를 표시합니다. */
+@media (max-width: 1199.98px) {
+    .home-painting {
+        background: #223650;
+    }
+
+    .home-painting img,
+    .home-painting::before {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 42%;
+        height: 100%;
+        object-position: 90% center;
+        mask-image: linear-gradient(to right, transparent, black 38%);
+    }
+
+    .home-painting::before {
+        content: "";
+        inset: 0 auto 0 0;
+        background: url("../images/home-banner/painting-banner.webp") 10% center / cover no-repeat;
+        mask-image: linear-gradient(to left, transparent, black 38%);
+    }
+}
+
+@media (max-width: 600px) {
+    .home-painting::before {
+        display: none;
+    }
+
+    .home-painting img {
+        width: 90%;
+        object-position: 89% center;
+        mask-image: linear-gradient(to right, transparent, black 72%);
+    }
+
+    .home-painting h2 {
+        justify-self: start;
+        margin-left: 3vw;
+    }
 }
 
 .banner-playback {
+    z-index: 2;
     position: absolute;
     top: clamp(10px, 1.5vw, 24px);
     right: clamp(10px, 1.5vw, 24px);
@@ -113,7 +172,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .home-scene .home-message, .home-scene .home-epoxy-title, .home-scene .home-epoxy {
+    .home-scene .home-slide, .home-slide .home-message, .home-slide h2 {
         transition: none;
     }
 }
@@ -216,6 +275,9 @@
 
     .home-scene {
         min-height: clamp(340px, 75vw, 390px);
+    }
+
+    .home-slide {
         padding-bottom: calc(32px + var(--card-height) * .58);
     }
 
@@ -228,7 +290,7 @@
         line-height: 1.3;
     }
 
-    .home-epoxy-title {
+    .home-slide h2 {
         font-size: clamp(26px, 7.4vw, 34px);
     }
 
